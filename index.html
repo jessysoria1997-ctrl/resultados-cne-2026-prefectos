@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefecturas 2026 · Mapas de ganadores</title>
+<style>
+  :root { --fondo:#F6F4EF; --tinta:#1D1D1F; --gris:#6B6B70; --adn:#6B2FA3; --linea:#DDD8CE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fondo); color:var(--tinta);
+         font-family:"Century Gothic","TeX Gyre Adventor","URW Gothic","Avenir Next",Avenir,sans-serif; }
+  header { max-width:1200px; margin:0 auto; padding:40px 24px 8px; }
+  .kicker { color:var(--adn); font-weight:700; font-size:13px; letter-spacing:.06em; }
+  h1 { font-size:clamp(26px,4vw,40px); margin:8px 0 6px; }
+  .sub { color:var(--gris); margin:0; font-size:16px; }
+  nav { max-width:1200px; margin:20px auto 0; padding:0 24px; display:flex; gap:8px; flex-wrap:wrap; }
+  nav a { text-decoration:none; color:var(--tinta); border:1px solid var(--linea); background:#fff;
+          padding:8px 14px; border-radius:999px; font-size:14px; }
+  nav a:hover { border-color:var(--adn); color:var(--adn); }
+  main { max-width:1200px; margin:0 auto; padding:16px 24px 48px; }
+  figure { margin:28px 0 0; background:#fff; border:1px solid var(--linea); border-radius:14px;
+           padding:14px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  figure img { width:100%; height:auto; display:block; border-radius:8px; }
+  figcaption { display:flex; justify-content:space-between; align-items:center; gap:12px;
+               flex-wrap:wrap; padding:12px 4px 2px; font-size:14px; color:var(--gris); }
+  figcaption strong { color:var(--tinta); font-size:16px; }
+  .descargas a { color:var(--adn); text-decoration:none; margin-left:14px; font-weight:700; }
+  footer { max-width:1200px; margin:0 auto; padding:0 24px 40px; color:var(--gris); font-size:12.5px; line-height:1.6; }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">ELECCIONES SECCIONALES 2026 · PREFECTURAS</div>
+  <h1>Mapas de ganadores</h1>
+  <p class="sub">Organización política ganadora por provincia y por cantón</p>
+</header>
+
+<nav>
+  <a href="#provincial">Mapa provincial</a>
+  <a href="#cantonal">Mapa cantonal</a>
+</nav>
+
+<main>
+  <figure id="provincial">
+    <a href="Mapa_Prefecturas_Provincial.png" target="_blank">
+      <img src="Mapa_Prefecturas_Provincial.png" alt="Mapa de ganadores de prefecturas por provincia">
+    </a>
+    <figcaption>
+      <strong>Ganadores por provincia</strong>
+      <span class="descargas">
+        <a href="Mapa_Prefecturas_Provincial.png" download>PNG</a>
+        <a href="Mapa_Prefecturas_Provincial.pdf" download>PDF</a>
+      </span>
+    </figcaption>
+  </figure>
+
+  <figure id="cantonal">
+    <a href="Mapa_Prefecturas_Cantonal.png" target="_blank">
+      <img src="Mapa_Prefecturas_Cantonal.png" alt="Mapa de la organización más votada para prefecto por cantón">
+    </a>
+    <figcaption>
+      <strong>Más votado por cantón</strong>
+      <span class="descargas">
+        <a href="Mapa_Prefecturas_Cantonal.png" download>PNG</a>
+        <a href="Mapa_Prefecturas_Cantonal.pdf" download>PDF</a>
+      </span>
+    </figcaption>
+  </figure>
+</main>
+
+<footer>
+  Fuente: CNE, base de resultados de prefectos (votos válidos por candidato). Cartografía: SHP de provincias y cantones (WGS 84 / UTM 17S). Elaboración propia.<br>
+  Galápagos se rige por un Consejo de Gobierno de Régimen Especial y no elige prefecto.
+</footer>
+</body>
+</html>
