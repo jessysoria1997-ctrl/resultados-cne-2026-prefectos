@@ -20,7 +20,9 @@
   main { max-width:1200px; margin:0 auto; padding:16px 24px 48px; }
   figure { margin:28px 0 0; background:#fff; border:1px solid var(--linea); border-radius:14px;
            padding:14px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
-  figure img { width:100%; height:auto; display:block; border-radius:8px; }
+  figure object { width:100%; aspect-ratio:16/10; display:block; border:0; border-radius:8px; background:#fff; }
+  .aviso { padding:40px 16px; text-align:center; color:var(--gris); }
+  .aviso a { color:var(--adn); font-weight:700; }
   figcaption { display:flex; justify-content:space-between; align-items:center; gap:12px;
                flex-wrap:wrap; padding:12px 4px 2px; font-size:14px; color:var(--gris); }
   figcaption strong { color:var(--tinta); font-size:16px; }
@@ -42,27 +44,29 @@
 
 <main>
   <figure id="provincial">
-    <a href="Mapa_Prefecturas_Provincial.png" target="_blank">
-      <img src="Mapa_Prefecturas_Provincial.png" alt="Mapa de ganadores de prefecturas por provincia">
-    </a>
+    <object data="Mapa_Prefecturas_Provincial.pdf#view=FitH&toolbar=0" type="application/pdf" aria-label="Mapa de ganadores de prefecturas por provincia">
+      <div class="aviso">Tu navegador no muestra el PDF aquí.
+        <a href="Mapa_Prefecturas_Provincial.pdf" target="_blank">Abrir el mapa</a></div>
+    </object>
     <figcaption>
       <strong>Ganadores por provincia</strong>
       <span class="descargas">
-        <a href="Mapa_Prefecturas_Provincial.png" download>PNG</a>
-        <a href="Mapa_Prefecturas_Provincial.pdf" download>PDF</a>
+        <a href="Mapa_Prefecturas_Provincial.pdf" target="_blank">Abrir</a>
+        <a href="Mapa_Prefecturas_Provincial.pdf" download>Descargar PDF</a>
       </span>
     </figcaption>
   </figure>
 
   <figure id="cantonal">
-    <a href="Mapa_Prefecturas_Cantonal.png" target="_blank">
-      <img src="Mapa_Prefecturas_Cantonal.png" alt="Mapa de la organización más votada para prefecto por cantón">
-    </a>
+    <object data="Mapa_Prefecturas_Cantonal.pdf#view=FitH&toolbar=0" type="application/pdf" aria-label="Mapa de la organización más votada para prefecto por cantón">
+      <div class="aviso">Tu navegador no muestra el PDF aquí.
+        <a href="Mapa_Prefecturas_Cantonal.pdf" target="_blank">Abrir el mapa</a></div>
+    </object>
     <figcaption>
       <strong>Más votado por cantón</strong>
       <span class="descargas">
-        <a href="Mapa_Prefecturas_Cantonal.png" download>PNG</a>
-        <a href="Mapa_Prefecturas_Cantonal.pdf" download>PDF</a>
+        <a href="Mapa_Prefecturas_Cantonal.pdf" target="_blank">Abrir</a>
+        <a href="Mapa_Prefecturas_Cantonal.pdf" download>Descargar PDF</a>
       </span>
     </figcaption>
   </figure>
