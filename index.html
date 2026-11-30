@@ -69,8 +69,6 @@
 </header>
 
 <div class="barra">
-  <label class="btn prim" for="archivo">Cargar base (Excel)</label>
-  <input type="file" id="archivo" accept=".xlsx,.xls" hidden>
   <select id="selProv" aria-label="Provincia"></select>
   <button class="btn" id="btnPais">Ver todo Ecuador</button>
   <span id="estado"></span>
@@ -348,7 +346,7 @@ const estado = document.getElementById("estado");
 function resumenEstado(nombre) {
   const tot = [...PROV.values()].reduce((s, r) => s + r.total, 0);
   estado.className = "";
-  estado.textContent = `${nombre} · ${PROV.size} provincias · ${CANT.size} cantones · ${fmt(tot)} votos válidos`;
+  estado.textContent = `${nombre} · ${CANT.size} cantones · ${fmt(tot)} votos válidos`;
 }
 function leerHoja(wb, nombreHoja, columnas) {
   const nombre = wb.SheetNames.find(n => n.toLowerCase() === nombreHoja.toLowerCase());
@@ -359,37 +357,48 @@ function leerHoja(wb, nombreHoja, columnas) {
   if (idx.some(i => i < 0)) throw new Error(`En la hoja ${nombreHoja} faltan columnas: ` + columnas.filter((c, i) => idx[i] < 0).join(", "));
   return filas.slice(1).filter(r => r.some(v => v !== "")).map(r => idx.map(i => r[i]));
 }
-document.getElementById("archivo").addEventListener("change", ev => {
-  const f = ev.target.files[0]; if (!f) return;
-  estado.className = ""; estado.textContent = "Leyendo " + f.name + "…";
-  const rd = new FileReader();
-  rd.onload = e => {
-    try {
-      const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
-      const can = leerHoja(wb, "Candidatos_Canton",
-        ["COD_PROVINCIA", "NOM_PROVINCIA", "COD_CANTON", "NOM_CANTON", "LISTA", "NOM_CANDIDATO", "NOM_PARTIDO", "VOTOS"]);
-      if (!can) throw new Error("El archivo no tiene la hoja Candidatos_Canton (use PREFECTOS_PROVINCIAS_CANTONES.xlsx).");
-      const prov = leerHoja(wb, "Candidatos_Provincia",
-        ["COD_PROVINCIA", "NOM_PROVINCIA", "LISTA", "NOM_CANDIDATO", "NOM_PARTIDO", "VOTOS"]) || [];
-      DATA = { prov, can: can.map(r => r.map(String)) };
-      DATA.can.forEach(r => r[7] = String(r[7]).replace(/[^\d.]/g, ""));
-      DATA.prov.forEach(r => r[5] = String(r[5]).replace(/[^\d.]/g, ""));
-      preparar();
-      resumenEstado(f.name);
-      sel.value ? vistaProvincia(sel.value) : vistaPais();
-    } catch (err) {
-      estado.className = "error"; estado.textContent = "No se pudo leer la base: " + err.message;
-    }
-  };
-  rd.readAsArrayBuffer(f);
-  ev.target.value = "";
-});
+// Lee la base publicada junto a esta página (se actualiza sola)
+const ARCHIVO_BASE = "PREFECTOS_PROVINCIAS_CANTONES.xlsx";
+const CADA_MIN = 5;          // revisa si hay una base nueva cada 5 minutos
+let firmaBase = null;
+function procesarLibro(buf) {
+  const wb = XLSX.read(new Uint8Array(buf), { type: "array" });
+  const can = leerHoja(wb, "Candidatos_Canton",
+    ["COD_PROVINCIA", "NOM_PROVINCIA", "COD_CANTON", "NOM_CANTON", "LISTA", "NOM_CANDIDATO", "NOM_PARTIDO", "VOTOS"]);
+  if (!can) throw new Error("el archivo no tiene la hoja Candidatos_Canton");
+  const prov = leerHoja(wb, "Candidatos_Provincia",
+    ["COD_PROVINCIA", "NOM_PROVINCIA", "LISTA", "NOM_CANDIDATO", "NOM_PARTIDO", "VOTOS"]) || [];
+  const limpia = v => String(v).replace(/[^\d.]/g, "");
+  DATA = { prov: prov.map(r => { r = r.map(String); r[5] = limpia(r[5]); return r; }),
+           can: can.map(r => { r = r.map(String); r[7] = limpia(r[7]); return r; }) };
+  preparar();
+}
+async function cargarBase(inicial) {
+  try {
+    const resp = await fetch(ARCHIVO_BASE + "?v=" + Date.now(), { cache: "no-store" });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const fecha = resp.headers.get("Last-Modified");
+    const buf = await resp.arrayBuffer();
+    const firma = (resp.headers.get("ETag") || "") + fecha + buf.byteLength;
+    if (firma === firmaBase) return;              // sin cambios
+    procesarLibro(buf);
+    firmaBase = firma;
+    const cuando = fecha ? new Date(fecha).toLocaleString("es-EC", { dateStyle: "short", timeStyle: "short" }) : "";
+    resumenEstado("Actualizado " + cuando);
+    sel.value ? vistaProvincia(sel.value) : vistaPais();
+  } catch (err) {
+    if (inicial) { resumenEstado("Base incluida"); vistaPais(); }
+    console.warn("No se pudo leer " + ARCHIVO_BASE + ": " + err.message);
+  }
+}
 
 // ---------- inicio ----------
 preparar();
 llenarSelector();
-resumenEstado("Base incluida");
+resumenEstado("Cargando base…");
 vistaPais();
+cargarBase(true);
+setInterval(() => cargarBase(false), CADA_MIN * 60 * 1000);
 </script>
 </body>
 </html>
